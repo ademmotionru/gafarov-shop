@@ -443,6 +443,13 @@ document.addEventListener("click", e => {
   const fav = e.target.closest("[data-fav]");
   if (fav) { toggleFav(fav.dataset.fav); return; }
 
+  // ссылка на колесо из меню или подвала
+  if (e.target.closest('a[href="#wheel"]')) {
+    closeSheets();
+    if (root.classList.contains("cart-open")) closeCart();
+    return;
+  }
+
   const info = e.target.closest("[data-info]");
   if (info) {
     e.preventDefault();
@@ -484,10 +491,16 @@ const count = () => cart.reduce((s, l) => s + l.qty, 0);
 const unknownPrice = () => cart.some(l => !hasPrice(byId(l.id)));
 const total = () => cart.reduce((s, l) => s + (hasPrice(byId(l.id)) ? priceOf(byId(l.id)) * l.qty : 0), 0);
 
-/* промокод: { code, kind: "rub" | "pct", value }. Скидка только на товары, окончательно её считает скрипт */
-const promoOk = p => p && typeof p.code === "string" && (p.kind === "rub" || p.kind === "pct") && p.value > 0;
+/* промокод: { code, kind: "rub" | "pct" | "item", value, type }. Скидка только на товары, окончательно её считает скрипт.
+   item — вещь в подарок с колеса: бесплатна одна вещь раздела type (самая дорогая из корзины) */
+const GIFTS = { tee: ["Футболка", "футболку"], hoodie: ["Худи", "худи"], jeans: ["Джинсы", "джинсы"] };
+const giftWord = (t, i) => (GIFTS[t] || [CATEGORIES[t] || t, (CATEGORIES[t] || t).toLowerCase()])[i];
+const promoOk = p => p && typeof p.code === "string" &&
+  ((p.kind === "rub" || p.kind === "pct") && p.value > 0 || p.kind === "item" && typeof p.type === "string" && !!p.type);
 let promo = promoOk(store.get("ga_promo", null)) ? store.get("ga_promo", null) : null;
+const giftOff = () => Math.max(0, ...cart.filter(l => byId(l.id).type === promo.type).map(l => priceOf(byId(l.id)) || 0));
 const promoOff = goods => !promo || !goods ? 0
+  : promo.kind === "item" ? Math.min(goods, giftOff())
   : Math.max(0, Math.min(goods, promo.kind === "pct" ? Math.round(goods * promo.value / 100) : promo.value));
 const toPay = () => total() - promoOff(total()) + DELIVERY;
 function setPromo(p) { promo = p; store.set("ga_promo", p); renderCart(); }
@@ -541,7 +554,9 @@ function renderCart() {
   $("#promoRow").hidden = !!promo;
   if (promo) {
     $("#promoCode").textContent = promo.code;
-    $("#promoOff").textContent = promo.kind === "pct" ? `−${promo.value}%` : `−${rub(Math.min(promo.value, total()))}`;
+    $("#promoOff").textContent = promo.kind === "item"
+      ? (off ? `— ${giftWord(promo.type, 0).toLowerCase()} в подарок` : `— добавьте в корзину ${giftWord(promo.type, 1)}`)
+      : promo.kind === "pct" ? `−${promo.value}%` : `−${rub(Math.min(promo.value, total()))}`;
   }
 
   $("#items").innerHTML = cart.length
@@ -604,7 +619,7 @@ async function applyPromo() {
   promoErr("");
   try {
     const r = await api({ action: "promo", code });
-    const p = { code: String(r.code), kind: r.kind, value: Number(r.value) };
+    const p = { code: String(r.code), kind: r.kind, value: Number(r.value), ...(r.kind === "item" ? { type: String(r.type || "") } : {}) };
     if (!promoOk(p)) throw new Error("bad promo");
     $("#promoInput").value = "";
     setPromo(p);
@@ -683,6 +698,13 @@ form.addEventListener("submit", async e => {
     const ok = await applyPromo();
     btn.disabled = false;
     if (!ok) { $("#promoInput").focus(); return; }
+  }
+  // вещь в подарок, а вещи этого раздела в корзине нет
+  if (promo && promo.kind === "item") promoErr("");
+  if (promo && promo.kind === "item" && !unknownPrice() && !promoOff(total())) {
+    promoErr(`Чтобы получить подарок, добавьте в корзину ${giftWord(promo.type, 1)}`);
+    $("#promo").scrollIntoView({ block: "center" });
+    return;
   }
 
   const no = "GA-" + Date.now().toString(36).slice(-5).toUpperCase();

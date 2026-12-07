@@ -381,4 +381,45 @@ html.cart-open .drawer{transform:none;visibility:visible;transition:transform .3
 .promo-err{margin:2px 0 0;color:var(--err);font-size:14px;line-height:1.35}
 .promo-on{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;margin:0;padding:6px 13px;border:1px solid var(--ink);background:#fff;font-size:15px}
 .promo-on b{font-weight:600;overflow-wrap:anywhere}
-.promo-on #promoOff{color:var(--stamp);font-weight:600;white-space:nowrap}
+.promo-on #promoOff{color:var(--stamp);font-weight:600}
+
+/* ---------- колесо подарков ---------- */
+.wheel{padding:clamp(8px,3vw,24px) var(--gut) clamp(40px,8vw,64px);text-align:center;scroll-margin-top:72px}
+.wheel-h{margin:0;font:italic 400 clamp(40px,10vw,64px)/1 var(--serif);letter-spacing:-.02em}
+.wheel-lead{margin:12px auto 0;max-width:34ch;color:var(--mute)}
+.wheel-stage{position:relative;width:min(100%,540px);aspect-ratio:1;margin:clamp(30px,6vw,44px) auto 0}
+.wheel-disc,.wheel-top{position:absolute;inset:0;width:100%;height:100%}
+.wheel-disc{will-change:transform}
+.wheel-disc svg{width:100%;height:100%}
+.wheel-top{overflow:visible;pointer-events:none}
+.wrim{fill:#fff;stroke:var(--ink);stroke-width:10}
+.wrim-in{fill:none;stroke:var(--ink);stroke-width:3}
+.ws{fill:#fff;stroke:var(--ink);stroke-width:3;transition:fill .35s}
+.wl{fill:var(--ink);font:800 38px/1 var(--poster);letter-spacing:.04em;text-transform:uppercase;transition:fill .35s}
+.wi{fill:#fff;stroke:var(--ink);stroke-width:3.6;stroke-linejoin:round;stroke-linecap:round}
+.wi .d{fill:none;stroke-width:2.4}
+.wsec.on .ws{fill:var(--stamp)}
+.wsec.on .wl{fill:#fff}
+.wheel-rivet{fill:var(--ink);stroke:none}
+.whub{fill:#fff;stroke:var(--ink);stroke-width:9}
+.wheel-ptr{fill:#fff;stroke:var(--ink);stroke-width:6;stroke-linejoin:round;stroke-linecap:round;transform-box:fill-box;transform-origin:50% 22%}
+.wheel-hub{position:absolute;left:50%;top:50%;width:32.7%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);transition:transform .3s var(--ease)}
+.wheel-hub img{width:100%;height:100%}
+.wheel-hub:not(:disabled):hover{transform:translate(-50%,-50%) scale(1.04)}
+.wheel-hub:disabled{cursor:default}
+.wheel-go{margin-top:clamp(26px,5vw,36px);width:min(100%,340px)}
+.wheel-note{min-height:1.5em;margin:12px 0 0;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.wheel-note.bad{color:var(--err)}
+.wheel-win{max-width:440px;margin:22px auto 0;padding:22px 20px 20px;background:var(--sheet);border:1px solid var(--ink);scroll-margin:96px 0 24px}
+.wheel-win h3{margin:8px 0 0;font:italic 400 clamp(32px,8vw,42px)/1.05 var(--serif);letter-spacing:-.015em}
+.win-code{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin:18px 0 0;padding:12px;border:1px dashed var(--ink);background:#fff}
+.win-code b{font:600 21px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.06em}
+.wheel-win p{margin:14px 0 0;color:var(--mute);font-size:15px;line-height:1.45}
+.wheel-win .btn{margin-top:18px}
+.wheel-rules{max-width:540px;margin:28px auto 0;text-align:left;border-top:1px solid var(--line)}
+.wheel-rules summary{list-style:none;cursor:pointer;padding:14px 0;color:var(--mute);text-align:center}
+.wheel-rules summary::-webkit-details-marker{display:none}
+.wheel-rules summary:hover{color:var(--ink)}
+.wheel-rules ul{display:grid;gap:8px;padding:0 0 4px}
+.wheel-rules li{position:relative;padding-left:18px;color:var(--mute);font-size:15px;line-height:1.45}
+.wheel-rules li::before{content:"—";position:absolute;left:0}

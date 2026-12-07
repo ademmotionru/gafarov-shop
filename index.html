@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://gafarov.shop/">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -116,6 +116,34 @@
     <div id="rows"></div>
   </section>
 
+  <section class="wheel" id="wheel" aria-labelledby="wheelTitle">
+    <h2 class="wheel-h" id="wheelTitle">Колесо подарков</h2>
+    <p class="wheel-lead">Раз в день — промокод на скидку. Иногда выпадает вещь в подарок.</p>
+    <div class="wheel-stage" id="wheelStage">
+      <!-- диск с секторами рисует wheel.js; ниже — то, что не крутится: ось и указатель -->
+      <svg class="wheel-top" viewBox="-530 -530 1060 1060" aria-hidden="true">
+        <circle r="172" class="whub"/>
+        <g class="wheel-ptr" id="wheelPtr">
+          <path d="M-38-548H38Q46-548 42-540L4-446Q0-439-4-446L-42-540Q-46-548-38-548Z"/>
+          <circle class="wheel-rivet" cy="-522" r="9"/>
+        </g>
+      </svg>
+      <button class="wheel-hub" id="wheelHub" type="button" aria-label="Крутить колесо"><img src="assets/wheel-baby.webp" alt="" width="410" height="410" loading="lazy"></button>
+    </div>
+    <button class="btn wheel-go" id="wheelGo" type="button">Крутить колесо</button>
+    <p class="wheel-note" id="wheelNote" aria-live="polite"></p>
+    <div class="wheel-win" id="wheelWin" aria-live="polite" hidden></div>
+    <details class="wheel-rules">
+      <summary class="micro">Правила</summary>
+      <ul>
+        <li>Крутить можно раз в день. Новая попытка — после полуночи по Москве.</li>
+        <li>Шансы: промокод на скидку — 99%, вещь в подарок — 1%. Вещей разыгрываем не больше одной в день.</li>
+        <li>Промокоды: −5%, −10%, −15% или −200 RUB на товары. Действуют 7 дней, один раз, вместе с другими промокодами не работают.</li>
+        <li>Вещь в подарок: добавьте в корзину вещь выпавшего типа и оформите заказ с промокодом. Одна вещь будет бесплатной, доставку 300 RUB оплачиваете вы.</li>
+      </ul>
+    </details>
+  </section>
+
   <section class="info" aria-label="Информация">
     <details class="acc" id="how">
       <summary>Как заказать</summary>
@@ -192,6 +220,7 @@
           <li><a href="#sizes" data-info="sizes">Таблица размеров</a></li>
           <li><a href="#faq" data-info="faq">Доставка и оплата</a></li>
           <li><a href="#returns" data-info="returns">Возврат и брак</a></li>
+          <li><a href="#wheel">Колесо подарков</a></li>
         </ul>
       </div>
       <div>
@@ -234,6 +263,7 @@
       <li><a href="#sizes" data-info="sizes">Размеры</a></li>
       <li><a href="#faq" data-info="faq">Доставка и оплата</a></li>
       <li><a href="#returns" data-info="returns">Возврат и брак</a></li>
+      <li><a href="#wheel">Колесо подарков</a></li>
     </ul>
     <ul class="menu-info menu-info-b micro">
       <li><a href="https://t.me/gafarovalan" target="_blank" rel="noopener">Telegram-канал</a></li>
@@ -450,7 +480,8 @@ const RIBBON = ["Гафаров", "Коллекция 01"];
 const POPULAR = ["Футболка", "Джинсы", "Худи", "Чёрная", "Белая", "Distress"];
 </script>
 <script src="products.js?v=mwoxzu6v"></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
+<script src="wheel.js?v=1"></script>
 <script src="track.js?v=1" defer></script>
 </body>
 </html>
