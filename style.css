@@ -416,10 +416,3 @@ html.cart-open .drawer{transform:none;visibility:visible;transition:transform .3
 .win-code b{font:600 21px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.06em}
 .wheel-win p{margin:14px 0 0;color:var(--mute);font-size:15px;line-height:1.45}
 .wheel-win .btn{margin-top:18px}
-.wheel-rules{max-width:540px;margin:28px auto 0;text-align:left;border-top:1px solid var(--line)}
-.wheel-rules summary{list-style:none;cursor:pointer;padding:14px 0;color:var(--mute);text-align:center}
-.wheel-rules summary::-webkit-details-marker{display:none}
-.wheel-rules summary:hover{color:var(--ink)}
-.wheel-rules ul{display:grid;gap:8px;padding:0 0 4px}
-.wheel-rules li{position:relative;padding-left:18px;color:var(--mute);font-size:15px;line-height:1.45}
-.wheel-rules li::before{content:"—";position:absolute;left:0}
